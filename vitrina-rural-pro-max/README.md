@@ -70,6 +70,28 @@ Cuando subas este proyecto a GitHub, agrega:
 - nombres de autores;
 - mejoras futuras.
 
+
+
+#  Restaurante Sabor del Campo
+
+Proyecto de catálogo digital dinámico que permite a los usuarios explorar la gastronomía tradicional de una manera interactiva y profesional.
+
+##  Características Principales
+
+* **Menú Interactivo:** Visualización dinámica de platos (Bandeja Paisa, Ajiaco, Sancocho, etc.).
+* **Buscador Inteligente:** Filtro por nombre y categorías (Sopas, Bebidas, Postres) en tiempo real.
+* **Vista Detallada:** Sistema de ventana emergente (Modal) para ver fotos, precios y descripciones completas de cada plato.
+* **Diseño Moderno:** Interfaz optimizada con efectos visuales elegantes y estética profesional.
+* **Sistema de Reservas:** Formulario integrado para contacto directo con el restaurante.
+
+##  Tecnologías Utilizadas
+
+* **HTML5 & CSS3:** Estructura semántica y diseño visual profesional.
+* **JavaScript (ES6):** Lógica modular para el manejo de datos, filtros y acciones del DOM.
+* **Data Modular:** Uso de archivos independientes (`catalog.js`) para la gestión de productos.
+
+© 2026 Restaurante Sabor del Campo
 ## Autoría sugerida
-- Nombre del estudiante 1
-- Nombre del estudiante 2
+- Everaldy Ayala Usuga
+- Alejandra Valencia Villa
+- Alejandro Velazquez 
