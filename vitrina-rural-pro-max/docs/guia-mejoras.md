@@ -12,7 +12,7 @@
 - Personalizar la sección de agenda con eventos reales.
 - Mejorar el formulario para que recoja datos más acordes al proyecto.
 - Cambiar la paleta de colores y la tipografía visual.
-- Agregar más indicadores en el bloque de estadísticas.
+
 
 ## Evidencias sugeridas
 - captura de la página principal;

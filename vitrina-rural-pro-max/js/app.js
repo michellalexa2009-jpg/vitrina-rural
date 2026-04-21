@@ -1,5 +1,6 @@
 import { catalog } from "../data/catalog.js";
 
+// 1. Selección de elementos del DOM
 const cardsGrid = document.getElementById("cardsGrid");
 const searchInput = document.getElementById("searchInput");
 const categoryFilter = document.getElementById("categoryFilter");
@@ -8,255 +9,158 @@ const emptyState = document.getElementById("emptyState");
 const detailModal = document.getElementById("detailModal");
 const modalContent = document.getElementById("modalContent");
 const closeModal = document.getElementById("closeModal");
-const navToggle = document.getElementById("navToggle");
-const mainNav = document.getElementById("mainNav");
-const contactForm = document.getElementById("contactForm");
-const formSuccess = document.getElementById("formSuccess");
-
-const statProducts = document.getElementById("statProducts");
-const statCategories = document.getElementById("statCategories");
 
 let activeCategory = "all";
 let searchTerm = "";
 
+/**
+ * Inicialización
+ */
 function init() {
-  populateStats();
   renderFilters();
   renderCards(catalog);
   setupEvents();
   animateCounters();
 }
 
-function populateStats() {
-  const categories = new Set(catalog.map((item) => item.category));
-  statProducts.textContent = String(catalog.length);
-  statCategories.textContent = String(categories.size);
-}
-
+/**
+ * Renderiza los filtros de categorías
+ */
 function renderFilters() {
   const categories = ["all", ...new Set(catalog.map((item) => item.category))];
 
-  categoryFilter.innerHTML = categories
-    .map((category) => {
-      const label = category === "all" ? "Todas las categorías" : capitalize(category);
-      return `<option value="${category}">${label}</option>`;
-    })
-    .join("");
+  if (categoryFilter) {
+    categoryFilter.innerHTML = categories
+      .map((cat) => `<option value="${cat}">${cat === "all" ? "Todo el menú" : capitalize(cat)}</option>`)
+      .join("");
+  }
 
-  chipContainer.innerHTML = categories
-    .map((category) => {
-      const label = category === "all" ? "Todo" : capitalize(category);
-      const activeClass = category === "all" ? "active" : "";
-      return `<button class="chip ${activeClass}" data-category="${category}">${label}</button>`;
-    })
-    .join("");
+  if (chipContainer) {
+    chipContainer.innerHTML = categories
+      .map((cat) => `<button class="chip ${cat === "all" ? "active" : ""}" data-category="${cat}">${cat === "all" ? "Todo" : capitalize(cat)}</button>`)
+      .join("");
+  }
 }
 
+/**
+ * Renderiza las tarjetas con la acción de "Ver plato" configurada
+ */
 function renderCards(items) {
+  if (!cardsGrid) return;
+
   if (!items.length) {
     cardsGrid.innerHTML = "";
-    emptyState.classList.remove("hidden");
-    emptyState.classList.add("visible");
+    if (emptyState) emptyState.classList.remove("hidden");
     return;
   }
 
-  emptyState.classList.add("hidden");
-  emptyState.classList.remove("visible");
+  if (emptyState) emptyState.classList.add("hidden");
 
   cardsGrid.innerHTML = items
-    .map(
-      (item) => `
+    .map((item) => `
         <article class="card">
-          <img class="card__image" src="${item.image}" alt="Imagen representativa de ${item.title}">
+          <img class="card__image" src="${item.image}" alt="${item.title}">
           <div class="card__body">
             <div class="card__meta">
-              <span>${capitalize(item.category)}</span>
-              <span>${item.location}</span>
+              <span class="card__meta-tag">${capitalize(item.category)}</span>
+              <span>${item.location || ''}</span>
             </div>
             <h3>${item.title}</h3>
             <p>${item.description}</p>
-            <div class="card__actions">
-              <button class="card__button card__button--primary" data-action="details" data-id="${item.id}">Ver detalle</button>
-              <button class="card__button card__button--ghost" data-action="highlight" data-id="${item.id}">Destacar</button>
+            <div class="btn-container">
+              <button class="btn-view" data-action="details" data-id="${item.id}">Ver plato</button>
+              ${item.recomendado ? `<span class="badge-promo">★ Recomendado</span>` : ''}
             </div>
           </div>
         </article>
-      `
-    )
-    .join("");
+      `).join("");
 }
 
+/**
+ * Lógica de filtrado
+ */
 function applyFilters() {
   const filtered = catalog.filter((item) => {
     const matchesCategory = activeCategory === "all" || item.category === activeCategory;
-    const matchesSearch = `${item.title} ${item.category} ${item.location}`
-      .toLowerCase()
-      .includes(searchTerm.toLowerCase());
-
+    const matchesSearch = `${item.title} ${item.category}`.toLowerCase().includes(searchTerm.toLowerCase());
     return matchesCategory && matchesSearch;
   });
-
   renderCards(filtered);
 }
 
+/**
+ * Configuración de eventos y ACCIONES
+ */
 function setupEvents() {
-  searchInput.addEventListener("input", (event) => {
-    searchTerm = event.target.value.trim();
+  // Acción del buscador
+  searchInput?.addEventListener("input", (e) => {
+    searchTerm = e.target.value.trim();
     applyFilters();
   });
 
-  categoryFilter.addEventListener("change", (event) => {
-    activeCategory = event.target.value;
-    syncChips();
-    applyFilters();
-  });
-
-  chipContainer.addEventListener("click", (event) => {
-    const chip = event.target.closest("[data-category]");
+  // Acción de los Chips
+  chipContainer?.addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-category]");
     if (!chip) return;
-
     activeCategory = chip.dataset.category;
-    categoryFilter.value = activeCategory;
     syncChips();
     applyFilters();
   });
 
-  cardsGrid.addEventListener("click", (event) => {
-    const button = event.target.closest("button[data-action]");
+  // ACCIÓN PRINCIPAL: Clic en "Ver plato"
+  cardsGrid?.addEventListener("click", (e) => {
+    const button = e.target.closest('button[data-action="details"]');
     if (!button) return;
 
     const id = Number(button.dataset.id);
-    const action = button.dataset.action;
-    const selectedItem = catalog.find((item) => item.id === id);
-
-    if (!selectedItem) return;
-
-    if (action === "details") {
-      openDetails(selectedItem);
-    }
-
-    if (action === "highlight") {
-      button.textContent = "Destacado";
-      button.disabled = true;
-      button.style.opacity = "0.7";
-    }
+    const item = catalog.find((p) => p.id === id);
+    if (item) openDetails(item);
   });
 
-  closeModal.addEventListener("click", () => detailModal.close());
-
-  navToggle.addEventListener("click", () => {
-    mainNav.classList.toggle("open");
-  });
-
-  contactForm.addEventListener("submit", handleSubmit);
+  closeModal?.addEventListener("click", () => detailModal.close());
 }
 
-function syncChips() {
-  document.querySelectorAll(".chip").forEach((chip) => {
-    chip.classList.toggle("active", chip.dataset.category === activeCategory);
-  });
-}
-
+/**
+ * Acción de abrir el Modal detallado
+ */
 function openDetails(item) {
   modalContent.innerHTML = `
-    <img src="${item.image}" alt="Imagen de ${item.title}">
-    <span class="eyebrow">${capitalize(item.category)} · ${item.location}</span>
-    <h2>${item.title}</h2>
-    <p>${item.description}</p>
-    <div class="modal__tags">
-      ${item.tags.map((tag) => `<span class="chip">#${tag}</span>`).join("")}
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; padding: 20px;">
+      <img src="${item.image}" style="width: 100%; max-width: 450px; border-radius: 15px; object-fit: cover;">
+      <div style="flex: 1; min-width: 280px;">
+        <span style="color: #d4a373; font-weight: bold;">${item.category.toUpperCase()}</span>
+        <h2 style="font-size: 2.5rem; color: #fff; margin: 10px 0;">${item.title}</h2>
+        <p style="color: #94a3b8; line-height: 1.6; margin-bottom: 20px;">${item.description}</p>
+        <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 2rem; font-weight: 800; color: #fff;">$${item.price || '---'}</span>
+          <button class="btn-view" onclick="detailModal.close()">Regresar</button>
+        </div>
+      </div>
     </div>
-    <p>
-      Esta ventana modal es una función útil para demostrar manejo del DOM, inserción dinámica de contenido
-      y mejora de experiencia visual.
-    </p>
   `;
-
   detailModal.showModal();
 }
 
-function handleSubmit(event) {
-  event.preventDefault();
-
-  const formData = new FormData(contactForm);
-  const payload = Object.fromEntries(formData.entries());
-  const errors = validateForm(payload);
-
-  clearErrors();
-
-  if (Object.keys(errors).length > 0) {
-    renderErrors(errors);
-    formSuccess.classList.add("hidden");
-    return;
-  }
-
-  formSuccess.classList.remove("hidden");
-  console.log("Datos simulados del formulario:", payload);
-  contactForm.reset();
-}
-
-function validateForm(data) {
-  const errors = {};
-
-  if (!data.name || data.name.trim().length < 4) {
-    errors.name = "Escribe un nombre válido con al menos 4 caracteres.";
-  }
-
-  if (!/^\S+@\S+\.\S+$/.test(data.email || "")) {
-    errors.email = "Ingresa un correo electrónico válido.";
-  }
-
-  if (!/^\d{10}$/.test((data.phone || "").trim())) {
-    errors.phone = "El teléfono debe tener exactamente 10 dígitos.";
-  }
-
-  if (!data.interest) {
-    errors.interest = "Selecciona una categoría de interés.";
-  }
-
-  if (!data.message || data.message.trim().length < 12) {
-    errors.message = "El mensaje debe tener al menos 12 caracteres.";
-  }
-
-  return errors;
-}
-
-function clearErrors() {
-  ["Name", "Email", "Phone", "Interest", "Message"].forEach((field) => {
-    document.getElementById(`error${field}`).textContent = "";
-  });
-}
-
-function renderErrors(errors) {
-  Object.entries(errors).forEach(([field, message]) => {
-    const targetId = `error${capitalize(field)}`;
-    const target = document.getElementById(targetId);
-    if (target) target.textContent = message;
-  });
+function syncChips() {
+  document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c.dataset.category === activeCategory));
 }
 
 function animateCounters() {
-  const counters = document.querySelectorAll("[data-counter]");
-
-  counters.forEach((counter) => {
+  document.querySelectorAll("[data-counter]").forEach((counter) => {
     const target = Number(counter.dataset.counter);
     let current = 0;
-    const increment = Math.max(1, Math.ceil(target / 50));
-
     const timer = setInterval(() => {
-      current += increment;
+      current += Math.max(1, Math.ceil(target / 50));
       if (current >= target) {
         counter.textContent = target;
         clearInterval(timer);
-        return;
+      } else {
+        counter.textContent = current;
       }
-      counter.textContent = current;
-    }, 20);
+    }, 30);
   });
 }
 
-function capitalize(value) {
-  return value.charAt(0).toUpperCase() + value.slice(1);
-}
+function capitalize(val) { return val.charAt(0).toUpperCase() + val.slice(1); }
 
 init();

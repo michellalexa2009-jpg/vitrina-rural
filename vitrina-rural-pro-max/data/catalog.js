@@ -1,56 +1,68 @@
 export const catalog = [
   {
     id: 1,
-    title: "Café de origen serrano",
-    category: "productos",
-    location: "Vereda La Esperanza",
-    description: "Lote artesanal tostado en pequeñas cantidades, ideal para vitrinas locales y catálogos de emprendimiento.",
-    tags: ["café", "artesanal", "portafolio"],
-    image: "img/item-cafe.svg"
+    title: "Bandeja Paisa",
+    category: "platos",
+    location: "Especialidad de la casa",
+    description: "Plato tradicional con arroz, frijoles, carne molida, chorizo, huevo frito, aguacate y arepa.",
+    tags: ["tradicional", "completo"],
+    image: "img/bandeja-paisa.jpg",
+    price: "35.000",
+    recomendado: true // Esto hará que aparezca la etiqueta dorada
   },
   {
     id: 2,
-    title: "Ruta ecológica guiada",
-    category: "servicios",
-    location: "Sendero Alto Verde",
-    description: "Experiencia turística con acompañamiento local, pensada para promocionar territorio y cultura comunitaria.",
-    tags: ["turismo", "guía", "naturaleza"],
-    image: "img/item-ruta.svg"
+    title: "Ajiaco Santafereño",
+    category: "sopas",
+    location: "Receta casera",
+    description: "Sopa típica con pollo, papa criolla, mazorca y guasca, acompañada de crema y alcaparras.",
+    tags: ["caliente", "tradicional"],
+    image: "img/ajiaco.jpg",
+    price: "28.000",
+    recomendado: true
   },
   {
     id: 3,
-    title: "Mercado campesino semanal",
-    category: "eventos",
-    location: "Parque central",
-    description: "Espacio de encuentro para productores, estudiantes y visitantes, con exhibición de alimentos y artesanías.",
-    tags: ["mercado", "evento", "comunidad"],
-    image: "img/item-mercado.svg"
+    title: "Sancocho de Gallina",
+    category: "sopas",
+    location: "Especial del día",
+    description: "Sopa espesa con gallina, plátano, papa, yuca y mazorca, perfecta para compartir.",
+    tags: ["casero", "familiar"],
+    image: "img/sancocho.jpg",
+    price: "30.000",
+    recomendado: false
   },
   {
     id: 4,
-    title: "Diseño de marca para emprendedores",
-    category: "servicios",
-    location: "Aula digital",
-    description: "Servicio de acompañamiento básico para identidad visual, piezas promocionales y contenido web.",
-    tags: ["branding", "diseño", "emprendimiento"],
-    image: "img/item-diseno.svg"
+    title: "Jugo Natural",
+    category: "bebidas",
+    location: "Bar de jugos",
+    description: "Jugos frescos preparados al instante con frutas naturales como mango, mora y maracuyá.",
+    tags: ["refrescante", "natural"],
+    image: "img/jugo-natural.jpg",
+    price: "8.000",
+    recomendado: false
   },
   {
     id: 5,
-    title: "Huerta escolar demostrativa",
-    category: "productos",
-    location: "Institución educativa",
-    description: "Proyecto pedagógico con producción local, aprendizaje ambiental y posibilidad de difusión digital.",
-    tags: ["huerta", "escuela", "sostenible"],
-    image: "img/item-huerta.svg"
+    title: "Limonada de Coco",
+    category: "bebidas",
+    location: "Especial refrescante",
+    description: "Bebida cremosa y refrescante a base de coco natural y limón.",
+    tags: ["refrescante", "especial"],
+    image: "img/limonada-coco.jpg",
+    price: "12.000",
+    recomendado: true
   },
   {
     id: 6,
-    title: "Festival cultural de la montaña",
-    category: "eventos",
-    location: "Casa de la cultura",
-    description: "Actividad para promover danza, música, gastronomía y participación juvenil mediante una web atractiva.",
-    tags: ["cultura", "festival", "juventud"],
-    image: "img/item-festival.svg"
+    title: "Postre de Tres Leches",
+    category: "postres",
+    location: "Repostería",
+    description: "Bizcocho suave bañado en mezcla de tres leches, cubierto con crema y canela.",
+    tags: ["dulce", "tradicional"],
+    image: "img/postre.jpg",
+    price: "10.000",
+    recomendado: false
   }
 ];
