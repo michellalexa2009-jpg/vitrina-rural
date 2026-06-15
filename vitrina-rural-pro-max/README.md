@@ -90,8 +90,7 @@ Proyecto de catálogo digital dinámico que permite a los usuarios explorar la g
 * **JavaScript (ES6):** Lógica modular para el manejo de datos, filtros y acciones del DOM.
 * **Data Modular:** Uso de archivos independientes (`catalog.js`) para la gestión de productos.
 
-© 2026 Restaurante Sabor del Campo
+© 2026 Restaurante Sabor al campo
 ## Autoría sugerida
-- Everaldy Ayala Usuga
-- Alejandra Valencia Villa
-- Alejandro Velazquez 
+Michell Alexandra Martinez Marquez
+Brahian Alexander  Martinez Marquez
